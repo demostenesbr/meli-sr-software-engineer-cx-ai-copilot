@@ -52,7 +52,7 @@ Os testes com race detector verificam ausência de alteração antes da confirma
 ## Honestidade sobre o escopo
 
 - O mock é baseado em regras; a integração OpenAI é opcional. Não há frontend React.
-- Os headers são **confiados sem autenticação**: qualquer cliente pode falsificar usuário ou supervisor. Não exponha este protótipo em produção. Em produção, a identidade e o papel devem vir de um token CRM validado no servidor.
+- Os headers são **confiados sem autenticação**: qualquer cliente pode falsificar usuário ou supervisor. A API escuta apenas no loopback por padrão (`LISTEN_ADDR` permite alterar); o Compose também publica apenas em loopback. Isso não é autenticação. Não exponha este protótipo em produção. Em produção, a identidade e o papel devem vir de um token CRM validado no servidor.
 - O estado, ações e auditoria são voláteis e locais ao processo; não há persistência, recuperação ou coordenação entre réplicas.
 - O MCP é local e não possui autenticação própria. Não existe tracing OpenTelemetry ou integração Jaeger.
 - Evals pequenos não provam segurança contra prompt injection nem medem desempenho real.

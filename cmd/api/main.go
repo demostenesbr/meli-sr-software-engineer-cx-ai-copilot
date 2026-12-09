@@ -24,7 +24,11 @@ func main() {
 		os.Exit(1)
 	}
 	app := &api.Server{Registry: r, Copilot: &copilot.Copilot{Registry: r, Planner: planner, MaxSteps: 4}}
-	server := &http.Server{Addr: ":8080", Handler: app.Handler(), ReadHeaderTimeout: 5 * time.Second}
+	addr := os.Getenv("LISTEN_ADDR")
+	if addr == "" {
+		addr = "127.0.0.1:8080"
+	}
+	server := &http.Server{Addr: addr, Handler: app.Handler(), ReadHeaderTimeout: 5 * time.Second}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	go func() {
