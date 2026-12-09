@@ -18,9 +18,10 @@ type Decision struct {
 }
 
 type Observation struct {
-	Tool   string       `json:"tool"`
-	Result tools.Result `json:"result"`
-	Error  string       `json:"error,omitempty"`
+	Tool      string          `json:"tool"`
+	Arguments json.RawMessage `json:"arguments"`
+	Result    tools.Result    `json:"result"`
+	Error     string          `json:"error,omitempty"`
 }
 
 type Planner interface {
@@ -53,7 +54,7 @@ func (c *Copilot) Chat(ctx context.Context, caller tools.Caller, message string)
 			return Response{Message: d.Message, Steps: observations}, nil
 		}
 		result, err := c.Registry.Call(caller, d.Tool, d.Arguments)
-		observation := Observation{Tool: d.Tool, Result: result}
+		observation := Observation{Tool: d.Tool, Arguments: d.Arguments, Result: result}
 		if err != nil {
 			observation.Error = err.Error()
 		}
